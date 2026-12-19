@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ronit Mahawar · AI/ML &amp; Full-Stack Developer</title>
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
+    const themeKey = 'ronit-profile-theme';
+    let preference;
+    try { preference = localStorage.getItem(themeKey); } catch {}
+    function applyTheme() {
+      root.dataset.theme = preference === 'light' || preference === 'dark'
+        ? preference : systemTheme.matches ? 'dark' : 'light';
+    }
+    applyTheme();
+  </script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&amp;display=swap">
+  <style>
+    /* The four UI colors come from the pines, clouds, lake and sunlight. */
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --indigo: #282453;
+      --moon: #fff9ec;
+      --lake: #80cee1;
+      --sun: #ffbd59;
+      --page: color-mix(in srgb, var(--lake) 32%, var(--moon));
+      --paper: var(--moon);
+      --ink: var(--indigo);
+      --line: var(--indigo);
+      --shadow: var(--indigo);
+      --slot: color-mix(in srgb, var(--lake) 22%, var(--moon));
+      --focus: var(--indigo);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --indigo: #111331;
+      --moon: #faf6ff;
+      --lake: #83cdeb;
+      --sun: #ffcb75;
+      --page: var(--indigo);
+      --paper: color-mix(in srgb, var(--lake) 9%, var(--indigo));
+      --ink: var(--moon);
+      --line: var(--lake);
+      --shadow: color-mix(in srgb, var(--lake) 56%, var(--indigo));
+      --slot: color-mix(in srgb, var(--lake) 18%, var(--indigo));
+      --focus: var(--sun);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 1.5rem 1rem 2rem;
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      --gutter: clamp(.875rem, 5vw, 2.5rem);
+      --portrait: clamp(5.5rem, 24vw, 7.5rem);
+      width: min(100%, 34rem);
+      min-width: 0;
+      border: 3px solid var(--line);
+      box-shadow: 7px 7px 0 var(--shadow);
+      background: var(--paper);
+    }
+    .cover {
+      position: relative;
+      height: clamp(7.5rem, 35vw, 12rem);
+      border-bottom: 3px solid var(--line);
+      background: var(--slot);
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      image-rendering: pixelated;
+    }
+    [data-theme="light"] #night { opacity: 0; }
+    button, a, .avatar, li {
+      border: 3px solid var(--line);
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+    button {
+      position: absolute;
+      top: clamp(.625rem, 2vw, 1.125rem);
+      right: clamp(.75rem, 2.5vw, 1.375rem);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      width: 2.875rem;
+      height: 2.875rem;
+      cursor: pointer;
+      border-radius: 0;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    svg { display: block; shape-rendering: crispEdges; fill: currentColor; }
+    button svg { grid-area: 1 / 1; }
+    [aria-pressed="true"] .moon, [aria-pressed="false"] .sun { opacity: 0; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 6px;
+    }
+    button:focus-visible {
+      outline-color: var(--indigo);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 9px var(--moon);
+    }
+    .profile { display: flow-root; padding: 0 var(--gutter) var(--gutter); }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: var(--portrait);
+      aspect-ratio: 1;
+      margin-top: calc(var(--portrait) * -.6);
+      margin-bottom: 1.125rem;
+      padding: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .avatar img {
+      position: absolute;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      image-rendering: pixelated;
+    }
+    h1, h2 {
+      margin: 0;
+      font: 400 1.25rem/1.25 'Silkscreen', monospace;
+      letter-spacing: -.025em;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 8vw, 2.75rem);
+      text-shadow: 2px 2px 0 var(--sun);
+      margin-left: -.06em;
+    }
+    .role {
+      margin: .375rem 0 0;
+      font-size: clamp(.9375rem, 4vw, 1.125rem);
+      font-weight: 700;
+    }
+    .bio {
+      margin: .25rem 0 0;
+      color: color-mix(in srgb, var(--ink) 82%, var(--paper));
+      font-size: clamp(.875rem, 3.8vw, 1rem);
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: .625rem;
+      margin-bottom: 1rem;
+    }
+    h2 svg { width: 1.125rem; height: 1.125rem; }
+    section, nav { margin-top: 1.75rem; }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 25rem;
+      gap: clamp(.5rem, 2.5vw, 1.125rem);
+      margin: 0 4px 4px 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .375rem;
+      aspect-ratio: 1;
+      width: 100%;
+      padding: .25rem .125rem;
+      text-align: center;
+      background: var(--slot);
+      box-shadow: 3px 3px 0 var(--shadow), inset 3px 3px 0 var(--paper);
+      overflow-wrap: anywhere;
+      font-size: clamp(.75rem, 2.7vw, .8125rem);
+      font-weight: 650;
+      letter-spacing: -.01em;
+      line-height: 1.2;
+    }
+    li svg { width: 44%; max-width: 3rem; flex-shrink: 0; }
+    li span { min-height: 2.4em; display: grid; align-items: center; }
+    [data-theme="dark"] h1 { text-shadow: 2px 2px 0 var(--shadow); }
+    .gold { fill: var(--sun); }
+    .blue { fill: var(--lake); }
+    .dark { fill: var(--indigo); }
+    .white { fill: var(--moon); }
+    nav { padding: 0 4px 4px 0; }
+    a {
+      display: flex;
+      align-items: center;
+      gap: .875rem;
+      padding: .75rem 1rem;
+      min-height: 3.25rem;
+      color: var(--ink);
+      background: var(--paper);
+      text-decoration: none;
+      font-weight: 650;
+    }
+    a + a { margin-top: 1rem; }
+    a svg { width: 1.5rem; height: 1.5rem; }
+    a .arrow { width: 1rem; height: 1rem; margin-left: auto; }
+    .portfolio { background: var(--sun); color: var(--indigo); }
+    @media (width > 768px) {
+      main {
+        width: min(100%, 55rem);
+        --gutter: clamp(1.875rem, 4.3vw, 2.5rem);
+      }
+      .cover { height: clamp(11.5rem, 24vw, 13.75rem); }
+      .profile {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: var(--gutter);
+      }
+      h1 { font-size: clamp(2.25rem, 4.7vw, 2.75rem); }
+      nav {
+        align-self: end;
+        margin-top: 0;
+        padding-left: var(--gutter);
+        border-left: 3px dashed color-mix(in srgb, var(--line) 42%, var(--paper));
+      }
+      nav h2 { margin-bottom: 1.5rem; }
+      a { min-height: 4rem; padding-inline: 1.25rem; font-size: 1.0625rem; }
+      a + a { margin-top: 1.5rem; }
+    }
+    @media (hover: hover) {
+      a:hover, button:hover {
+        background: var(--lake);
+        color: var(--indigo);
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--shadow);
+      }
+    }
+    a:active, button:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body, main, .cover, .avatar, button, a, li, nav, .bio {
+        transition: background-color .3s, color .3s, border-color .3s, box-shadow .15s, transform .12s;
+      }
+      #night, button svg { transition: opacity .4s ease-in-out; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      a:hover, button:hover, a:active, button:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <path id="arrow" d="M1 0h7v7H6V4H5v1H4v1H3v1H2v1H0V6h1V5h1V4h1V3h1V2H1Z"/>
+      <g id="star">
+        <path d="M4 0h2v2h1v1h1v1h2v2H8v1H7v1H6v2H4V8H3V7H2V6H0V4h2V3h1V2h1Z"/>
+        <path class="gold" d="M4 2h2v2h2v2H6v2H4V6H2V4h2Z"/>
+      </g>
+    </defs>
+  </svg>
+  <main aria-labelledby="name">
+    <div class="cover">
+      <canvas id="day" width="256" height="80" aria-hidden="true"></canvas>
+      <canvas id="night" width="256" height="80" aria-hidden="true"></canvas>
+      <button type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon" aria-hidden="true" width="24" height="24" viewBox="0 0 16 16">
+          <path d="M6 1h4v2H8v4h2v2h4V7h1v4h-1v2h-2v1h-2v1H5v-1H3v-2H2v-2H1V6h1V4h2V2h2Z"/>
+          <path class="blue" d="M5 4h1v4h2v2h2v1h2v1h-2v1H6v-1H4v-2H3V6h2Z"/>
+          <path class="gold" d="M12 1h1v2h2v1h-2v2h-1V4h-2V3h2Z"/>
+        </svg>
+        <svg class="sun" aria-hidden="true" width="24" height="24" viewBox="0 0 16 16">
+          <path class="gold" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1Z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="profile">
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">
+          RM
+          <img alt="" width="106" height="106">
+        </div>
+        <h1 id="name">Ronit Mahawar</h1>
+        <p class="role">AI/ML &amp; Full-Stack Developer</p>
+        <p class="bio">I turn AI models into web apps.</p>
+        <section aria-labelledby="skills">
+          <h2 id="skills">
+            <svg viewBox="0 0 10 10" aria-hidden="true"><use href="#star"/></svg>
+            Skills
+          </h2>
+          <ul>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M6 0h8v1h2v3h3v2h1v8h-1v2h-3v3h-2v1H6v-1H4v-3H1v-2H0V6h1V4h3V1h2Z"/>
+                <path class="blue" d="M6 2h8v6h-1v1H6v1H5v1H4v3H2V6h8V5H6Z"/>
+                <path class="gold" d="M14 18H6v-6h1v-1h7v-1h1V9h1V6h2v8h-8v1h4Z"/>
+                <path class="dark" d="M7 3h2v1H7zm4 13h2v1h-2z"/>
+              </svg>
+              <span>Python &amp; ML</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M0 2h20v14h-8v1h3v2H5v-2h3v-1H0Z"/>
+                <path class="dark" d="M1 3h18v12H1Z"/>
+                <path class="blue" d="M2 4h16v1H2zM2 13h16v1H2zM6 6h2v1H6v1H5v1h1v1h2v1H6v-1H4V9H3V8h1V7h2zm8 0h-2v1h2v1h1v1h-1v1h-2v1h2v-1h2V9h1V8h-1V7h-2Z"/>
+                <path class="gold" d="M10 6h2v2h-1v2h-1v1H8v-1h1V8h1Z"/>
+              </svg>
+              <span>React/<wbr>Node.js</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M8 0h4v4h-1v1h6v2h1v2h2v5h-2v2h-2v2H4v-2H2v-2H0V9h2V7h1V5h6V4H8Z"/>
+                <path class="gold" d="M9 1h2v2H9zM4 7h12v9H4z"/>
+                <path class="dark" d="M5 8h10v6H5z"/>
+                <path class="blue" d="M7 10h2v2H7zm4 0h2v2h-2zM1 10h1v3H1zm17 0h1v3h-1z"/>
+                <path class="white" d="M5 7h4v1H5z"/>
+              </svg>
+              <span>LLM apps (RAG)</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <nav aria-labelledby="links">
+        <h2 id="links">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><use href="#star"/></svg>
+          Links
+        </h2>
+        <a href="https://github.com/Ronit-Mahawar">
+          <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path d="M2 1h2v1h2v1h4V2h2V1h2v4h1v1h1v3h-1v2h-2v1h-3v1h1v3H5v-1H2v-1H1v-2h2v1h3v-1H3v-1H1V9H0V6h1V5h1Z"/>
+            <path fill="var(--paper)" d="M4 6h8v1h1v2h-1v1H4V9H3V7h1Z"/>
+            <path d="M5 7h1v2H5zm5 0h1v2h-1z"/>
+          </svg>
+          GitHub
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 8 8"><use href="#arrow"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/ronitmahawar">
+          <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M0 0h16v16H0ZM2 2h3v3H2zM2 6h3v8H2zM7 6h2v1h1V6h3v1h1v7h-3V9H9v5H7z"/>
+          </svg>
+          LinkedIn
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 8 8"><use href="#arrow"/></svg>
+        </a>
+        <a class="portfolio" href="https://ronitmahawar.me">
+          <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M0 2h6v1h1v1h9v10H0Zm2 5v5h12V7Z"/>
+          </svg>
+          Portfolio
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 8 8"><use href="#arrow"/></svg>
+        </a>
+      </nav>
+    </div>
+  </main>
+  <script>
+    const toggle = document.querySelector('button');
+    function syncButton() {
+      toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    }
+    syncButton();
+    toggle.addEventListener('click', () => {
+      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      syncButton();
+      try { localStorage.setItem(themeKey, preference); } catch {}
+    });
+    systemTheme.addEventListener('change', () => {
+      applyTheme();
+      syncButton();
+    });
+
+    // Embedded portrait. The initials remain visible if the image can't load.
+    const avatar = document.querySelector('.avatar img');
+    avatar.onerror = () => avatar.hidden = true;
+    avatar.src = 'data:image/svg+xml,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" shape-rendering="crispEdges">
+        <path fill="#ffbd59" d="M0 0h40v40H0z"/>
+        <path fill="#211933" d="M3 40v-4h2v-2h3v-3h4v-2h4v-3h8v3h4v2h4v3h3v2h2v4z"/>
+        <path fill="#407ea0" d="M5 40v-4h4v-3h3v-2h16v2h3v3h4v4z"/>
+        <path fill="#282453" d="M9 33h3v2h3v2h10v-2h3v-2h3v3h-2v4H11v-4H9z"/>
+        <path fill="#aa5844" d="M16 28h8v5h-2v2h-4v-2h-2z"/>
+        <path fill="#efe6ff" d="M14 36h1v4h-1zm11 0h1v4h-1z"/>
+        <path fill="#20182b" d="M7 18v-6H5v-2h3V8h2V5h4V3h5V1h2v2h6v2h3v2h3v5h2v2h-2v5h2v5h-2v2h-3v2h-2v2h-3v2H15v-2h-3v-2h-2v-2H7v-2H5v-5h2z"/>
+        <path fill="#44344d" d="M9 10h2V8h3V6h6V5h6v2h-5v1h-5v2h-4v2H9zm18-2h2v2h2v3h-2v-2h-2z"/>
+        <path fill="#d7815d" d="M7 20h4v-6h18v6h4v4h-4v2h-2v2h-3v2h-8v-2h-3v-2h-2v-2H7z"/>
+        <path fill="#ffb978" d="M11 16h4v-2h4v-2h3v2h4v2h3v8h-2v2h-2v2H15v-2h-2v-2h-2z"/>
+        <path fill="#ef926c" d="M12 23h4v2h-4zm12 0h4v2h-4zm-5-2h2v3h-2z"/>
+        <path fill="#251b30" d="M9 17h10v1h2v-1h10v5h-2v1h-7v-1h-1v-2h-2v2h-1v1h-7v-1H9z"/>
+        <path fill="#ffce96" d="M11 18h7v3h-1v1h-5v-1h-1zm11 0h7v3h-1v1h-5v-1h-1z"/>
+        <path fill="#24182c" d="M14 19h2v3h-2zm10 0h2v3h-2zm-7 6h1v1h4v-1h1v2h-6z"/>
+        <path fill="white" d="M11 18h2v1h-2zm11 0h2v1h-2z"/>
+      </svg>`);
+
+    // Draw the two landscapes once on a small pixel grid, then crossfade with CSS.
+    function landscape(canvas, night) {
+      const ctx = canvas.getContext('2d');
+      function rect(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, w, h);
+      }
+      function gradient(top, bottom, colors) {
+        const fill = ctx.createLinearGradient(0, top, 0, bottom);
+        colors.forEach((color, i) => fill.addColorStop(i / (colors.length - 1), color));
+        rect(0, top, 256, bottom - top, fill);
+      }
+      let seed = 42;
+      const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      gradient(0, 57, night
+        ? ['#111331', '#253468', '#55579b', '#ffcb75']
+        : ['#66b4ef', '#80cee1', '#c5ebef', '#fff1c6']);
+
+      // Keep the same random sequence for both landscapes.
+      for (let i = 0; i < 80; i++) {
+        const x = Math.floor(random() * 256), y = Math.floor(random() * 40);
+        if (!night || Math.hypot(x - 159, y - 24) < 14) continue;
+        rect(x, y, 1, 1, '#faf6ff');
+        if (i % 9 === 0) {
+          rect(x - 1, y, 3, 1, '#faf6ff');
+          rect(x, y - 1, 1, 3, '#faf6ff');
+        }
+      }
+      const light = night ? '#faf6ff' : '#fff9ec';
+      const glow = ctx.createRadialGradient(159, 24, 9, 159, 24, 25);
+      glow.addColorStop(0, night ? '#83cdeb55' : '#fff1a9');
+      glow.addColorStop(1, '#ffffff00');
+      rect(134, 0, 50, 49, glow);
+      // A stepped crescent at night, a gold-rimmed disc by day.
+      for (let y = -10; y <= 10; y++) {
+        const width = Math.round(Math.sqrt(106 - y * y));
+        if (night) {
+          const cut = Math.sqrt(Math.max(0, 90 - (y + 4) ** 2));
+          const edge = Math.min(width + 1, 5 - Math.round(cut));
+          rect(159 - width, 24 + y, width + edge, 1, light);
+        } else {
+          rect(159 - width, 24 + y, 2 * width + 1, 1, '#ffbd59');
+          if (Math.abs(y) < 9) rect(161 - width, 24 + y, 2 * width - 3, 1, '#fff4ae');
+        }
+      }
+      const cloud = night ? '#414a88' : '#fff9ec';
+      const rim = night ? '#6363a0' : '#d9f3fa';
+      for (const [x, y, w] of [[-5,18,47],[27,27,38],[85,21,37],[117,34,26],[183,27,53],[218,36,49]]) {
+        rect(x, y, w, 2, cloud);
+        rect(x + 5, y - 2, w - 11, 2, cloud);
+        rect(x + 11, y - 5, w - 22, 3, cloud);
+        rect(x + 14, y - 7, 8, 2, cloud);
+        rect(x + 3, y + 2, w - 2, 1, rim);
+        rect(x + w + 4, y + 1, 6, 1, cloud);
+        rect(x - 5, y + 5, w - 9, 1, rim);
+      }
+      if (!night) {
+        for (const [x, y] of [[67,17],[75,14],[80,21]]) {
+          rect(x, y, 2, 1, '#282453');
+          rect(x + 2, y + 1, 1, 1, '#282453');
+          rect(x + 3, y, 2, 1, '#282453');
+        }
+      }
+      gradient(55, 80, night ? ['#83cdeb','#4a5996','#242e64'] : ['#d7f9ef','#80cee1','#419fc9']);
+      for (let i = 0; i < 130; i++) {
+        const y = 55 + Math.floor(random() * 25);
+        const x = i % 2 ? Math.floor(149 + random() * 14) : Math.floor(random() * 256);
+        rect(x, y, Math.ceil(random() * 10), 1, i % 2 ? light : '#ffffff77');
+      }
+
+      const layers = night ? ['#555591','#39457c','#273564','#1c244e','#111331']
+                           : ['#88bad2','#6391b9','#407ea0','#286578','#282453'];
+      function pine(x, base, h, color) {
+        rect(x, base - h, 1, h, color);
+        for (let i = 2; i < h - 1; i++) {
+          const w = Math.floor(i * .24 + (i % 4) * .43);
+          rect(x - w, base - h + i, 2 * w + 1, 1, color);
+        }
+      }
+      function ridge(points, base, layer, trees = false) {
+        for (let i = 1; i < points.length; i++) {
+          const [x1, y1] = points[i - 1], [x2, y2] = points[i];
+          for (let x = x1; x < x2; x++) {
+            const y = Math.round(y1 + (y2 - y1) * (x - x1) / (x2 - x1) + random() * 1.6);
+            rect(x, y, 1, base - y, layers[layer]);
+            if (trees && random() < .28) pine(x, y + 1, Math.ceil(random() * 6), layers[layer]);
+          }
+        }
+      }
+      ridge([[0,35],[42,46],[66,32],[79,39],[86,36],[120,47],[150,40],[169,49],[196,37],[207,40],[256,31]],55,0);
+      ridge([[0,30],[21,37],[38,30],[56,44],[74,39],[97,51],[113,45],[148,55]],56,1);
+      ridge([[180,54],[201,46],[220,33],[227,37],[240,28],[256,33]],56,1);
+      ridge([[0,34],[16,40],[32,39],[59,51],[81,50],[116,59]],60,2,true);
+      ridge([[188,58],[211,49],[228,47],[256,37]],59,2,true);
+      ridge([[0,39],[26,51],[47,54],[72,64],[98,65]],67,3,true);
+      ridge([[196,65],[220,55],[241,53],[256,42]],66,3,true);
+      // A tiny lakeside cabin, with lit windows after sunset.
+      const roof = night ? '#282453' : '#be5545';
+      const windows = night ? '#ffcb75' : '#282453';
+      rect(192, 56, 14, 8, layers[4]);
+      rect(193, 57, 12, 6, night ? '#464375' : '#ffbd59');
+      rect(202, 47, 2, 7, layers[4]);
+      for (let i = 0; i < 6; i++) {
+        rect(196 - i, 51 + i, 6 + i * 2, 1, layers[4]);
+        rect(197 - i, 51 + i, 4 + i * 2, 1, roof);
+      }
+      rect(191, 57, 16, 1, layers[4]);
+      rect(194, 59, 2, 2, windows);
+      rect(202, 59, 2, 2, windows);
+      rect(198, 59, 2, 4, layers[4]);
+      rect(188, 64, 32, 1, layers[4]);
+      rect(194, 65, 26, 1, layers[4]);
+      rect(204, 67, 12, 1, layers[3]);
+      pine(211, 65, 17, layers[4]);
+      pine(217, 64, 12, layers[4]);
+      ridge([[0,52],[33,65],[48,70],[82,79]],80,4,true);
+      ridge([[185,79],[217,71],[229,63],[256,56]],80,4,true);
+      for (const [x,y,h] of [[2,63,38],[12,64,26],[23,69,37],[34,73,22],[41,75,28],[54,78,17],[62,80,12],[210,80,16],[223,76,25],[232,72,20],[242,68,32],[253,67,43]]) {
+        pine(x, y, h, layers[4]);
+      }
+    }
+    landscape(document.querySelector('#day'), false);
+    landscape(document.querySelector('#night'), true);
+  </script>
+</body>
+</html>
